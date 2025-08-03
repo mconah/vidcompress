@@ -1,0 +1,114 @@
+#:kivy 2.0.0
+
+<VideoCompressWidget>:
+    orientation: 'vertical'
+    padding: 20
+    spacing: 15
+    
+    Label:
+        text: 'Video Compressor'
+        font_size: '24sp'
+        size_hint_y: None
+        height: '50dp'
+        color: 0.2, 0.6, 1, 1
+    
+    # Input file selection
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: '50dp'
+        spacing: 10
+        
+        Label:
+            text: 'Input Video:'
+            size_hint_x: 0.3
+            text_size: self.size
+            halign: 'left'
+            valign: 'middle'
+        
+        TextInput:
+            id: input_path
+            hint_text: 'Select input video file...'
+            readonly: True
+            size_hint_x: 0.6
+        
+        Button:
+            text: 'Browse'
+            size_hint_x: 0.1
+            on_press: root.select_input_file()
+    
+    # Output file selection
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: '50dp'
+        spacing: 10
+        
+        Label:
+            text: 'Output Path:'
+            size_hint_x: 0.3
+            text_size: self.size
+            halign: 'left'
+            valign: 'middle'
+        
+        TextInput:
+            id: output_path
+            hint_text: 'Select output location...'
+            size_hint_x: 0.6
+        
+        Button:
+            text: 'Browse'
+            size_hint_x: 0.1
+            on_press: root.select_output_file()
+    
+    # Quality selection
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: '50dp'
+        spacing: 10
+        
+        Label:
+            text: 'Quality:'
+            size_hint_x: 0.3
+            text_size: self.size
+            halign: 'left'
+            valign: 'middle'
+        
+        Spinner:
+            id: quality_spinner
+            text: 'Medium'
+            values: ['High', 'Medium', 'Low']
+            size_hint_x: 0.7
+    
+    # Progress bar
+    ProgressBar:
+        id: progress_bar
+        max: 100
+        value: 0
+        size_hint_y: None
+        height: '30dp'
+    
+    # Status label
+    Label:
+        id: status_label
+        text: 'Ready'
+        size_hint_y: None
+        height: '30dp'
+        color: 0.7, 0.7, 0.7, 1
+    
+    # Control buttons
+    BoxLayout:
+        orientation: 'horizontal'
+        size_hint_y: None
+        height: '50dp'
+        spacing: 10
+        
+        Button:
+            text: 'Compress Video'
+            on_press: root.compress_video()
+            disabled: not root.can_compress()
+        
+        Button:
+            text: 'Clear'
+            on_press: root.clear_all()
